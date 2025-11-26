@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأنوار الجعفرية - مكتبة الأحاديث الشيعية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --secondary: #8e44ad;
+            --text: #2c3e50;
+            --bg: #f8f9fa;
+            --card: #ffffff;
+            --border: #e1e8ed;
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .dark-mode {
+            --primary: #3498db;
+            --secondary: #9b59b6;
+            --text: #ecf0f1;
+            --bg: #1a1a1a;
+            --card: #2d2d2d;
+            --border: #404040;
+            --shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* الهيدر */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo .subtitle {
+            opacity: 0.9;
+        }
+
+        .theme-switch {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* البحث */
+        .search-section {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+        }
+
+        .search-container {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            font-size: 1.1rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+        }
+
+        /* الكتب */
+        .books-section {
+            margin: 2rem 0;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .book-card {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            border-right: 4px solid var(--primary);
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .book-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .book-info {
+            color: var(--text);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* الأحاديث */
+        .hadiths-section {
+            display: none;
+            margin: 2rem 0;
+        }
+
+        .hadith-card {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            border-right: 4px solid var(--primary);
+        }
+
+        .hadith-text {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .hadith-source {
+            color: var(--text);
+            opacity: 0.7;
+            font-style: italic;
+            border-top: 1px dashed var(--border);
+            padding-top: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .copy-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .back-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        mark {
+            background: #ffeaa7;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><i class="fas fa-book-open"></i> الأنوار الجعفرية</h1>
+                    <div class="subtitle">مكتبة الأحاديث الشيعية - منبر علوم أهل البيت (ع)</div>
+                </div>
+                <button class="theme-switch" id="themeSwitch">
+                    <i class="fas fa-moon"></i> الوضع الليلي
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <!-- البحث -->
+        <section class="search-section">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="ابحث في الأحاديث...">
+            </div>
+            <div id="searchStats">اكتب للبدء في البحث</div>
+        </section>
+
+        <!-- قائمة الكتب -->
+        <section class="books-section" id="booksSection">
+            <h2><i class="fas fa-books"></i> المكتبة</h2>
+            <div class="books-grid" id="booksGrid">
+                <!-- الكتب تُضاف بالجافاسكريبت -->
+            </div>
+        </section>
+
+        <!-- عرض الأحاديث -->
+        <section class="hadiths-section" id="hadithsSection">
+            <button class="back-btn" onclick="showBooks()">
+                <i class="fas fa-arrow-right"></i> العودة للكتب
+            </button>
+            <div id="hadithsList"></div>
+        </section>
+    </main>
+
+    <script>
+        // قاعدة بيانات الكتب والأحاديث
+        const library = {
+            "الكافي": {
+                author: "الشيخ الكليني",
+                hadiths: [
+                    { text: "إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى.", source: "ج ٢ - الصفحة ٨٤" },
+                    { text: "طلب العلم فريضة على كل مسلم ومسلمة.", source: "ج ١ - الصفحة ١٧٧" },
+                    { text: "من أصبح لا يهتم بأمور المسلمين فليس بمسلم.", source: "ج ٢ - الصفحة ١٦٣" },
+                    { text: "خيركم من تعلم القرآن وعلمه.", source: "ج ٢ - الصفحة ٨٧" }
+                ]
+            },
+            "وسائل الشيعة": {
+                author: "الحر العاملي",
+                hadiths: [
+                    { text: "النظر إلى العالم عبادة.", source: "ج ١٧ - الصفحة ٣١٥" },
+                    { text: "الكلام اللين يثمر المودة، والبذلة تثمر المودة، والبر يثمر المودة.", source: "ج ٨ - الصفحة ٤٢٤" }
+                ]
+            },
+            "بحار الأنوار": {
+                author: "المجلسي",
+                hadiths: [
+                    { text: "رحم الله عبداً أحيا علمنا.", source: "ج ٢ - الصفحة ٣٠" },
+                    { text: "العلم خزائن ومفاتيحه السؤال.", source: "ج ١ - الصفحة ٤٠" }
+                ]
+            },
+            "تحف العقول": {
+                author: "ابن شعبة الحراني",
+                hadiths: [
+                    { text: "كونوا دعاة للناس بغير ألسنتكم، ليروا منكم الاجتهاد والصدق والورع.", source: "الصفحة ٤٨٧" }
+                ]
+            }
+        };
+
+        // عناصر DOM
+        const themeSwitch = document.getElementById('themeSwitch');
+        const searchInput = document.getElementById('searchInput');
+        const searchStats = document.getElementById('searchStats');
+        const booksSection = document.getElementById('booksSection');
+        const hadithsSection = document.getElementById('hadithsSection');
+        const booksGrid = document.getElementById('booksGrid');
+        const hadithsList = document.getElementById('hadithsList');
+
+        // تحميل أولي
+        document.addEventListener('DOMContentLoaded', function() {
+            displayBooks();
+            loadTheme();
+        });
+
+        // عرض الكتب
+        function displayBooks() {
+            booksGrid.innerHTML = '';
+            Object.keys(library).forEach(bookName => {
+                const book = library[bookName];
+                const bookCard = document.createElement('div');
+                bookCard.className = 'book-card';
+                bookCard.innerHTML = `
+                    <div class="book-title">${bookName}</div>
+                    <div class="book-info">تأليف: ${book.author}</div>
+                    <div class="book-info">عدد الأحاديث: ${book.hadiths.length}</div>
+                `;
+                bookCard.onclick = () => showHadiths(bookName);
+                booksGrid.appendChild(bookCard);
+            });
+        }
+
+        // عرض أحاديث كتاب معين
+        function showHadiths(bookName) {
+            const book = library[bookName];
+            booksSection.style.display = 'none';
+            hadithsSection.style.display = 'block';
+            
+            hadithsList.innerHTML = `<h2><i class="fas fa-book"></i> ${bookName}</h2>`;
+            
+            book.hadiths.forEach((hadith, index) => {
+                const hadithCard = document.createElement('div');
+                hadithCard.className = 'hadith-card';
+                hadithCard.innerHTML = `
+                    <div class="hadith-text">
+                        <i class="fas fa-quote-right"></i>
+                        ${hadith.text}
+                    </div>
+                    <div class="hadith-source">
+                        <i class="fas fa-book"></i>
+                        ${bookName} - ${hadith.source}
+                    </div>
+                    <div class="copy-buttons">
+                        <button class="copy-btn" onclick="copyToClipboard('${hadith.text.replace(/'/g, "\\'")}', 'النص')">
+                            <i class="fas fa-copy"></i> نسخ النص
+                        </button>
+                        <button class="copy-btn" onclick="copyToClipboard('${bookName} - ${hadith.source}', 'المصدر')">
+                            <i class="fas fa-copy"></i> نسخ المصدر
+                        </button>
+                    </div>
+                `;
+                hadithsList.appendChild(hadithCard);
+            });
+        }
+
+        // العودة للكتب
+        function showBooks() {
+            booksSection.style.display = 'block';
+            hadithsSection.style.display = 'none';
+        }
+
+        // البحث في الأحاديث
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.trim().toLowerCase();
+            
+            if (searchTerm.length < 2) {
+                searchStats.textContent = 'اكتب على الأقل حرفين للبحث';
+                return;
+            }
+
+            let results = [];
+            Object.keys(library).forEach(bookName => {
+                library[bookName].hadiths.forEach(hadith => {
+                    if (hadith.text.toLowerCase().includes(searchTerm) || 
+                        hadith.source.toLowerCase().includes(searchTerm)) {
+                        results.push({ bookName, ...hadith });
+                    }
+                });
+            });
+
+            displaySearchResults(results, searchTerm);
+        });
+
+        // عرض نتائج البحث
+        function displaySearchResults(results, searchTerm) {
+            if (results.length === 0) {
+                searchStats.innerHTML = `لا توجد نتائج للبحث عن: "${searchTerm}"`;
+                return;
+            }
+
+            searchStats.innerHTML = `عثرنا على ${results.length} حديث يحتوي على "${searchTerm}"`;
+            
+            // عرض النتائج في قسم الأحاديث
+            booksSection.style.display = 'none';
+            hadithsSection.style.display = 'block';
+            
+            hadithsList.innerHTML = `<h2><i class="fas fa-search"></i> نتائج البحث: "${searchTerm}"</h2>`;
+            
+            results.forEach(hadith => {
+                const highlightedText = highlightText(hadith.text, searchTerm);
+                const hadithCard = document.createElement('div');
+                hadithCard.className = 'hadith-card';
+                hadithCard.innerHTML = `
+                    <div class="hadith-text">${highlightedText}</div>
+                    <div class="hadith-source">${hadith.bookName} - ${hadith.source}</div>
+                    <div class="copy-buttons">
+                        <button class="copy-btn" onclick="copyToClipboard('${hadith.text.replace(/'/g, "\\'")}', 'النص')">
+                            <i class="fas fa-copy"></i> نسخ النص
+                        </button>
+                        <button class="copy-btn" onclick="copyToClipboard('${hadith.bookName} - ${hadith.source}', 'المصدر')">
+                            <i class="fas fa-copy"></i> نسخ المصدر
+                        </button>
+                    </div>
+                `;
+                hadithsList.appendChild(hadithCard);
+            });
+        }
+
+        // تمييز النص
+        function highlightText(text, searchTerm) {
+            const regex = new RegExp(`(${searchTerm})`, 'gi');
+            return text.replace(regex, '<mark>$1</mark>');
+        }
+
+        // نسخ النص
+        function copyToClipboard(text, type) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = searchStats.textContent;
+                searchStats.innerHTML = `<span style="color: #27ae60;"><i class="fas fa-check"></i> تم نسخ ${type} بنجاح!</span>`;
+                setTimeout(() => {
+                    searchStats.textContent = originalText;
+                }, 2000);
+            });
+        }
+
+        // الوضع الليلي
+        themeSwitch.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                themeSwitch.innerHTML = '<i class="fas fa-sun"></i> الوضع النهاري';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeSwitch.innerHTML = '<i class="fas fa-moon"></i> الوضع الليلي';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // تحميل الوضع المحفوظ
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeSwitch.innerHTML = '<i class="fas fa-sun"></i> الوضع النهاري';
+            }
+        }
+    </script>
+</body>
+</html>
